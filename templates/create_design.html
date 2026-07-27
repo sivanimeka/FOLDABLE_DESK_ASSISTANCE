@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <div class="card p-4 shadow-sm">
+            <h3 class="mb-4"><i class="fa-solid fa-sliders text-primary me-2"></i>Configure Study Desk Specifications</h3>
+            
+            <form method="POST">
+                <!-- Section 1: Project & Room Dimensions -->
+                <h5 class="text-primary border-bottom pb-2">1. Room & Wall Dimensions</h5>
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <label class="form-label">Project Name</label>
+                        <input type="text" name="project_name" class="form-control" value="My Custom Desk" required>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Room Length (ft)</label>
+                        <input type="number" step="0.1" name="room_length" class="form-control" placeholder="12" required>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Room Width (ft)</label>
+                        <input type="number" step="0.1" name="room_width" class="form-control" placeholder="10" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Available Wall Space (sq ft)</label>
+                        <input type="number" step="0.1" name="available_wall_space" class="form-control" placeholder="25" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">User Height (cm)</label>
+                        <input type="number" name="user_height" class="form-control" placeholder="175" required>
+                    </div>
+                </div>
+
+                <!-- Section 2: Desk Preferences -->
+                <h5 class="text-primary border-bottom pb-2">2. Desk Preferences & Budget</h5>
+                <div class="row g-3 mb-4">
+                    <div class="col-md-4">
+                        <label class="form-label">Preferred Desk Width (ft)</label>
+                        <input type="number" step="0.1" name="preferred_desk_width" class="form-control" placeholder="4.0" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Preferred Desk Height (ft)</label>
+                        <input type="number" step="0.1" name="preferred_desk_height" class="form-control" placeholder="2.5" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Budget ($)</label>
+                        <input type="number" name="budget" class="form-control" placeholder="250" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Material Preference</label>
+                        <select name="material_preference" class="form-select">
+                            <option value="Plywood">Plywood</option>
+                            <option value="Solid Wood">Solid Wood</option>
+                            <option value="Steel">Steel</option>
+                            <option value="Aluminium">Aluminium</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Primary Usage</label>
+                        <select name="laptop_desktop" class="form-select">
+                            <option value="Laptop">Laptop Only</option>
+                            <option value="Desktop">Desktop / Heavy Equipment</option>
+                            <option value="Books">Books & Writing Only</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Section 3: Storage & Load -->
+                <h5 class="text-primary border-bottom pb-2">3. Storage & Utility Requirements</h5>
+                <div class="row g-3 mb-4">
+                    <div class="col-md-4">
+                        <label class="form-label">Number of Shelves</label>
+                        <input type="number" name="num_shelves" class="form-control" value="1" min="0" max="5">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Number of Drawers</label>
+                        <input type="number" name="num_drawers" class="form-control" value="0" min="0" max="4">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Required Weight Capacity (kg)</label>
+                        <input type="number" name="max_weight_capacity" class="form-control" value="40" required>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">Additional Requirements / Notes</label>
+                        <textarea name="additional_notes" class="form-control" rows="2" placeholder="e.g., Wire management slots, rounded edges..."></textarea>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-end gap-2">
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary">Cancel</a>
+                    <button type="submit" class="btn btn-primary px-4"><i class="fa-solid fa-wand-magic-sparkles me-1"></i> Generate Design</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
